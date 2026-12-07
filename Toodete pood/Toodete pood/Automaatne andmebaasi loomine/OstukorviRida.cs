@@ -6,7 +6,7 @@ namespace Automaatne_andmebaasi_loomine
         public int Kogus { get; set; }
 
         // Rea summa, ümardatud sentideni. Soodushind arvestatakse.
-        public decimal Summa => Math.Round(Toode.HetkeHind * Kogus, 2);
+        public decimal Summa => new HinnaKalkulaator().ArvutaLopphind(Toode.HetkeHind, Kogus);
 
         public override string ToString()
         {

@@ -133,7 +133,7 @@ namespace Automaatne_andmebaasi_loomine
         {
             if (string.IsNullOrWhiteSpace(txtNimetus.Text) ||
                 !int.TryParse(txtKogus.Text, out _) ||
-                !LoeHind(txtHind.Text, out _) ||
+                !LoeHind(txtHind.Text, out decimal hind) || hind < 0 ||   // negatiivse hinnaga ostukorv ei tööta
                 comboKategooria.SelectedValue == null)
             {
                 MessageBox.Show(Keel.T("Täida nimetus, kogus (täisarv), hind (number) ja vali kategooria!"));

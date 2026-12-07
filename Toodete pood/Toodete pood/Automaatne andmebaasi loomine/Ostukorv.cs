@@ -12,9 +12,11 @@ namespace Automaatne_andmebaasi_loomine
         public static string? Sooduskood { get; private set; }
         public static int SoodusProtsent { get; private set; }
 
+        private static readonly HinnaKalkulaator Kalkulaator = new();
+
         public static decimal Vahesumma => Math.Round(Ridad.Sum(r => r.Summa), 2);
-        public static decimal Soodustus => Math.Round(Vahesumma * SoodusProtsent / 100m, 2);
-        public static decimal Kokku => Vahesumma - Soodustus;
+        public static decimal Kokku => Kalkulaator.ArvutaLopphind(Vahesumma, 1, SoodusProtsent);
+        public static decimal Soodustus => Vahesumma - Kokku;
         public static int TooteidKokku => Ridad.Sum(r => r.Kogus);
 
         // Käivitub iga kord, kui korv muutub (päises olev ostukorvi nupp uuendab end)
