@@ -4,7 +4,6 @@ namespace Automaatne_andmebaasi_loomine.Tests;
 
 public class HinnaKalkulaatorTests
 {
-    // [Fact] - see meetod on test (public void, parameetriteta)
     [Fact]
     public void ArvutaLopphind_IlmaAllahindluseta_KorrutabHinnaKogusega()
     {
@@ -14,7 +13,7 @@ public class HinnaKalkulaatorTests
         // Act
         decimal tulemus = kalkulaator.ArvutaLopphind(2.50m, 4);
 
-        // Assert: Assert.Equal(oodatav, tegelik), järjekord on oluline
+        // Assert
         Assert.Equal(10.00m, tulemus);
     }
 
@@ -33,17 +32,14 @@ public class HinnaKalkulaatorTests
     {
         var kalkulaator = new HinnaKalkulaator();
 
-        // Assert.Throws<T> - meetod peab viskama täpselt T tüüpi erindi, väljakutse antakse lambdana
         Assert.Throws<ArgumentException>(() => kalkulaator.ArvutaLopphind(10m, -1));
     }
 
-    // [Theory] + [InlineData] - üks test mitme andmekomplektiga, iga rida on eraldi test.
-    // decimal ei saa olla atribuudis, sellepärast antakse double ja teisendatakse (decimal)-ks
     [Theory]
     [InlineData(100.0, 1, 0, 100.0)]    // allahindlust pole
     [InlineData(100.0, 1, 50, 50.0)]    // tavaline juhtum
     [InlineData(100.0, 1, 100, 0.0)]    // ülemine piir
-    [InlineData(19.99, 3, 10, 53.97)]   // ümardamine: 53.973 -> 53.97
+    [InlineData(19.99, 3, 10, 53.97)]   // ümardamine: 53.973 → 53.97
     public void ArvutaLopphind_ErinevadAllahindlused_ArvutabOigesti(
         double hind, int kogus, int protsent, double oodatav)
     {
@@ -65,10 +61,9 @@ public class HinnaKalkulaatorTests
             () => kalkulaator.ArvutaLopphind(10m, 1, protsent));
     }
 
-    // Harjutus 1
     [Theory]
-    [InlineData(10.0, 0)]    // kogus 0
-    [InlineData(-1.0, 1)]    // negatiivne hind
+    [InlineData(10.0, 0)]
+    [InlineData(-1.0, 1)]
     public void ArvutaLopphind_KogusNullVoiHindNegatiivne_ViskabErindi(double hind, int kogus)
     {
         var kalkulaator = new HinnaKalkulaator();
@@ -86,12 +81,11 @@ public class HinnaKalkulaatorTests
         Assert.Equal(0m, tulemus);
     }
 
-    // Harjutus 2
     [Theory]
-    [InlineData(10.0, 0, 10.0)]       // alumine piir, km-i pole
-    [InlineData(10.0, 24, 12.4)]      // Eesti käibemaks
-    [InlineData(19.99, 24, 24.79)]    // ümardamine: 24.7876 -> 24.79
-    [InlineData(10.0, 100, 20.0)]     // ülemine piir
+    [InlineData(10.0, 0, 10.0)]
+    [InlineData(10.0, 24, 12.4)]
+    [InlineData(19.99, 24, 24.79)]
+    [InlineData(10.0, 100, 20.0)]
     public void LisaKaibemaks_ErinevadMaarad_ArvutabOigesti(double netohind, int maar, double oodatav)
     {
         var kalkulaator = new HinnaKalkulaator();

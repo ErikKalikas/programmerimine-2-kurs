@@ -1,6 +1,5 @@
 namespace Automaatne_andmebaasi_loomine
 {
-    // Hinna arvutus eraldi klassis, et seda saaks ühiktestidega kontrollida (kasutab Ostukorv)
     public class HinnaKalkulaator
     {
         public decimal ArvutaLopphind(decimal uhikuHind, int kogus, int allahindlusProtsent = 0)
@@ -17,7 +16,6 @@ namespace Automaatne_andmebaasi_loomine
             return Math.Round(summa - allahindlus, 2);
         }
 
-        // Hind koos käibemaksuga (netohind + km), kahe komakohaga
         public decimal LisaKaibemaks(decimal netohind, int maksumaarProtsent)
         {
             if (maksumaarProtsent < 0 || maksumaarProtsent > 100)

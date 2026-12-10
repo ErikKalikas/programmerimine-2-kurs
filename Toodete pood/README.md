@@ -68,30 +68,6 @@ Kategooria nupule vajutades näidatakse ainult selle kategooria tooteid, nupul o
 Arvutis, kuhu programm installitakse, peab olema **.NET 10 Desktop Runtime** ja **SQL Server Express LocalDB**.
 `client_secret.json` installerisse ei lähe, arve saatmiseks tuleb see panna programmi kausta.
 
-## Ühiktestid (xUnit)
-
-Testid on eraldi projektis `Automaatne andmebaasi loomine.Tests`, mis on rakenduse projekti kõrval (mitte selle sees), nii ei satu testid valmis programmi.
-
-Testiprojekt lisati nii (kaustas `Toodete pood/Toodete pood`):
-
-```
-dotnet new xunit -n "Automaatne andmebaasi loomine.Tests"
-dotnet sln "Automaatne andmebaasi loomine.slnx" add "Automaatne andmebaasi loomine.Tests/Automaatne andmebaasi loomine.Tests.csproj"
-dotnet add "Automaatne andmebaasi loomine.Tests/Automaatne andmebaasi loomine.Tests.csproj" reference "Automaatne andmebaasi loomine/Automaatne andmebaasi loomine.csproj"
-dotnet test "Automaatne andmebaasi loomine.Tests"
-```
-
-- `dotnet new xunit` – loob xUnit testiprojekti (mallifail `UnitTest1.cs` kustutati);
-- `dotnet sln add` – lisab projekti lahendusse;
-- `dotnet add reference` – testiprojekt näeb rakenduse koodi;
-- `dotnet test` – käivitab kõik testid.
-
-Testiprojekti `<TargetFramework>` on `net10.0-windows`, sama mis rakendusel (madalam ei tohi olla, muidu viidet lisada ei saa).
-Visual Studios: **Test → Test Explorer → Run All** (Ctrl+R, A).
-
-Hinna arvutus on klassis `HinnaKalkulaator` (seda kasutab `Ostukorv`), testid on failis `HinnaKalkulaatorTests.cs`.
-Seal on ka `LisaKaibemaks` (netohind + käibemaks). Poe hinnad on juba koos käibemaksuga, sellepärast vormides seda praegu ei kasutata.
-
 ## Commitide ajalugu
 
 Projekt oli alguses kaustas `Ülesanne Tooted`, 30.10 nimetati see ümber `Toodete pood`.
