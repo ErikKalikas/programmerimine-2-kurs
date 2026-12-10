@@ -90,6 +90,7 @@ Testiprojekti `<TargetFramework>` on `net10.0-windows`, sama mis rakendusel (mad
 Visual Studios: **Test → Test Explorer → Run All** (Ctrl+R, A).
 
 Hinna arvutus on klassis `HinnaKalkulaator` (seda kasutab `Ostukorv`), testid on failis `HinnaKalkulaatorTests.cs`.
+Seal on ka `LisaKaibemaks` (netohind + käibemaks). Poe hinnad on juba koos käibemaksuga, sellepärast vormides seda praegu ei kasutata.
 
 ## Commitide ajalugu
 

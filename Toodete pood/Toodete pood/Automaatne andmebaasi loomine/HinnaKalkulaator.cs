@@ -16,5 +16,15 @@ namespace Automaatne_andmebaasi_loomine
             decimal allahindlus = summa * allahindlusProtsent / 100m;
             return Math.Round(summa - allahindlus, 2);
         }
+
+        // Hind koos käibemaksuga (netohind + km), kahe komakohaga
+        public decimal LisaKaibemaks(decimal netohind, int maksumaarProtsent)
+        {
+            if (maksumaarProtsent < 0 || maksumaarProtsent > 100)
+                throw new ArgumentOutOfRangeException(nameof(maksumaarProtsent));
+
+            decimal kaibemaks = netohind * maksumaarProtsent / 100m;
+            return Math.Round(netohind + kaibemaks, 2);
+        }
     }
 }

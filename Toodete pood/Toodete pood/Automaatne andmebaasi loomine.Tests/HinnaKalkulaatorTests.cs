@@ -85,4 +85,29 @@ public class HinnaKalkulaatorTests
 
         Assert.Equal(0m, tulemus);
     }
+
+    // Harjutus 2
+    [Theory]
+    [InlineData(10.0, 0, 10.0)]       // alumine piir, km-i pole
+    [InlineData(10.0, 24, 12.4)]      // Eesti käibemaks
+    [InlineData(19.99, 24, 24.79)]    // ümardamine: 24.7876 -> 24.79
+    [InlineData(10.0, 100, 20.0)]     // ülemine piir
+    public void LisaKaibemaks_ErinevadMaarad_ArvutabOigesti(double netohind, int maar, double oodatav)
+    {
+        var kalkulaator = new HinnaKalkulaator();
+
+        decimal tulemus = kalkulaator.LisaKaibemaks((decimal)netohind, maar);
+
+        Assert.Equal((decimal)oodatav, tulemus);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(101)]
+    public void LisaKaibemaks_ViganeMaar_ViskabErindi(int maar)
+    {
+        var kalkulaator = new HinnaKalkulaator();
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => kalkulaator.LisaKaibemaks(10m, maar));
+    }
 }
