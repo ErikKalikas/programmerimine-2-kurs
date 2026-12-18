@@ -129,6 +129,13 @@ namespace Automaatne_andmebaasi_loomine
             return tellimus;
         }
 
+        public static void Tyhjenda()
+        {
+            Ridad.Clear();
+            EemaldaKood();
+            Salvesta();
+        }
+
         // Tühjendab korvi mälus (väljalogimisel), faili ei puuduta
         public static void Unusta()
         {

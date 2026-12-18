@@ -17,10 +17,16 @@ namespace Automaatne_andmebaasi_loomine
         public DbSet<LogiKirje> Logid { get; set; }
         public DbSet<PoeSeaded> Seaded { get; set; }
 
+        public ToodedContext() { }
+
+        public ToodedContext(DbContextOptions<ToodedContext> options) : base(options) { }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
+            if (optionsBuilder.IsConfigured) return;
+
             optionsBuilder.UseSqlServer(
-                @"Server=(localdb)\MSSQLLocalDB;Database=Tooded_DB;Trusted_Connection=True;");
+                @"Server=(localdb)\MSSQLLocalDB;Database=Tooded_DB;Trusted_Connection=True;TrustServerCertificate=True;");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

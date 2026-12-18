@@ -3,7 +3,6 @@ using System;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Globalization;
 using System.Windows.Forms;
 
 namespace Automaatne_andmebaasi_loomine
@@ -131,9 +130,9 @@ namespace Automaatne_andmebaasi_loomine
         // Kontrollib, et väljad on õigesti täidetud
         private bool VormOnKorras()
         {
-            if (string.IsNullOrWhiteSpace(txtNimetus.Text) ||
-                !int.TryParse(txtKogus.Text, out _) ||
-                !LoeHind(txtHind.Text, out decimal hind) || hind < 0 ||
+            if (!ToodeValidaator.OnKorrektneNimi(txtNimetus.Text) ||
+                !ToodeValidaator.LoeKogus(txtKogus.Text, out _) ||
+                !ToodeValidaator.LoeHind(txtHind.Text, out _) ||
                 comboKategooria.SelectedValue == null)
             {
                 MessageBox.Show(Keel.T("Täida nimetus, kogus (täisarv), hind (number) ja vali kategooria!"));
@@ -142,26 +141,18 @@ namespace Automaatne_andmebaasi_loomine
             return true;
         }
 
-        // Loeb hinna tekstist. Koma asendame punktiga ja kasutame InvariantCulture-it,
-        // siis töötab nii "2,50" kui ka "2.50" (ei sõltu sellest, mis keel on Windowsis)
-        private static bool LoeHind(string tekst, out decimal hind)
-        {
-            tekst = tekst.Trim().Replace(',', '.');
-            return decimal.TryParse(tekst, NumberStyles.Number, CultureInfo.InvariantCulture, out hind);
-        }
-
         // Soodushind on vabatahtlik: tühi = soodustust pole. Peab olema väiksem kui tavahind.
         private bool LoeSoodus(out decimal? soodus)
         {
             soodus = null;
             if (string.IsNullOrWhiteSpace(txtSoodusHind.Text)) return true;
 
-            if (!LoeHind(txtSoodusHind.Text, out decimal s) || s <= 0)
+            if (!ToodeValidaator.LoeHind(txtSoodusHind.Text, out decimal s) || s <= 0)
             {
                 MessageBox.Show(Keel.T("Soodushind peab olema positiivne number (või jäta tühjaks)."));
                 return false;
             }
-            LoeHind(txtHind.Text, out decimal tavaHind);
+            ToodeValidaator.LoeHind(txtHind.Text, out decimal tavaHind);
             if (s >= tavaHind)
             {
                 MessageBox.Show(Keel.T("Soodushind peab olema väiksem kui tavahind."));
@@ -200,7 +191,7 @@ namespace Automaatne_andmebaasi_loomine
             if (!VormOnKorras()) return;
             if (!LoeSoodus(out decimal? soodus)) return;
 
-            LoeHind(txtHind.Text, out decimal hind);
+            ToodeValidaator.LoeHind(txtHind.Text, out decimal hind);
 
             var uus = new Toode
             {
@@ -282,7 +273,7 @@ namespace Automaatne_andmebaasi_loomine
 
             toode.Toodenimetus = txtNimetus.Text;
             toode.Kogus = int.Parse(txtKogus.Text);
-            LoeHind(txtHind.Text, out decimal uusHind);
+            ToodeValidaator.LoeHind(txtHind.Text, out decimal uusHind);
             toode.Hind = Math.Round(uusHind, 2);
             toode.KategooriaId = Convert.ToInt32(comboKategooria.SelectedValue);
             toode.Kirjeldus = string.IsNullOrWhiteSpace(txtKirjeldus.Text) ? null : txtKirjeldus.Text.Trim();

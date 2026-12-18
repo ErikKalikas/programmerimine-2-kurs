@@ -61,13 +61,9 @@ namespace Automaatne_andmebaasi_loomine
         private void btnLogin_Click(object? sender, EventArgs e)
         {
             using var db = new ToodedContext();
+            var kasutaja = new KasutajaTeenus(db).LogiSisse(txtEmail.Text, txtParool.Text);
 
-            string email = txtEmail.Text.Trim().ToLower();
-            string parool = txtParool.Text;
-
-            var kasutaja = db.Kasutajad.FirstOrDefault(k => k.Email.ToLower() == email);
-
-            if (kasutaja == null || !PasswordHelper.Verify(parool, kasutaja.ParoolHash))
+            if (kasutaja == null)
             {
                 lblVeateade.Text = Keel.T("Vale e-post või parool!");
                 txtParool.Clear();

@@ -9,12 +9,15 @@ namespace Automaatne_andmebaasi_loomine
     // Saadab kirja Gmaili kaudu Google'i sisselogimisega (OAuth2), parooli pole vaja.
     // Esimesel korral avaneb brauser, kus logid Google'i kontoga sisse ja annad loa.
     // Luba (token) salvestatakse kausta %AppData%\ToodedApp.Gmail ja järgmisel korral brauserit enam ei avata.
-    public static class GmailSaatja
+    public class GmailSaatja : IEmailSaatja
     {
         // Google Cloud Console'ist alla laaditud fail (Desktop app OAuth client). GitHubi seda ei panda!
         public static string VotmeFail => Path.Combine(AppContext.BaseDirectory, "client_secret.json");
 
         private const string TokeniKaust = "ToodedApp.Gmail";
+
+        public void Saada(string saaja, string teema, string sisu, string manusFail) =>
+            Task.Run(() => SaadaAsync(saaja, teema, sisu, manusFail)).GetAwaiter().GetResult();
 
         public static async Task SaadaAsync(string saaja, string teema, string sisu, string manusFail)
         {

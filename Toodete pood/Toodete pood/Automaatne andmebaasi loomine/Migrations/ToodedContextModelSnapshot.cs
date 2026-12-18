@@ -39,7 +39,8 @@ namespace Automaatne_andmebaasi_loomine.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<string>("Nimi")
                         .IsRequired()
@@ -58,6 +59,9 @@ namespace Automaatne_andmebaasi_loomine.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("Kasutajad");
                 });
